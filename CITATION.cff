@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: >-
+  HPC4WC 26FS Project - Performance Comparison of CNN
+  Inference on MNIST: C++ vs PyTorch
+message: If you use this software, please cite it as below.
+type: software
+authors:
+  - given-names: Matteo
+    family-names: Meciani
+  - given-names: Ari
+    family-names: Hölscher
+  - given-names: Nicola
+    family-names: Rupf
+repository-code: 'https://github.com/matteomeciani/cnn-cpp-vs-pytorch'
+license: MIT

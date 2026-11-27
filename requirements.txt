@@ -1,0 +1,6 @@
+# Versions used for the reported results: PyTorch 2.9.1 (CSCS uenv pytorch/v2.9.1:v2), Python 3.12.
+torch>=2.9
+torchvision>=0.24
+numpy
+scikit-learn
+matplotlib  # only for scripts/make_figures.py
