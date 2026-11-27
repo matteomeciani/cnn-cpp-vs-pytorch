@@ -6,7 +6,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.animation import FuncAnimation, PillowWriter
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / 'results' / 'santis'
@@ -96,26 +95,6 @@ def fig_time_per_variant(t1, py_ms):
                  loc='left', fontsize=13, pad=12)
     fig.tight_layout()
     fig.savefig(ASSETS / 'time_per_variant.png', dpi=150)
-    plt.close(fig)
-
-
-def fig_hero_gif(t1, py_ms):
-    names = LADDER[:1] + BRANCHES + LADDER[1:]
-    names = sorted(names, key=lambda n: -t1[n]['median_time_sec'])
-    ms = [t1[n]['median_time_sec'] * 1e3 for n in names]
-
-    fig, ax = plt.subplots(figsize=(9, 4.8))
-    frames = list(range(1, len(names) + 1)) + [len(names)] * 6
-
-    def update(k):
-        ax.clear()
-        draw_time_bars(ax, names, ms, py_ms, shown=k)
-        ax.legend(handles=legend_handles(), loc='lower right', frameon=False)
-        ax.set_title('From naive loops to NEON: 4.49 ms → 0.33 ms (13.5×)',
-                     loc='left', fontsize=13, pad=12)
-        fig.tight_layout()
-
-    FuncAnimation(fig, update, frames=frames).save(ASSETS / 'hero.gif', writer=PillowWriter(fps=2), dpi=90)
     plt.close(fig)
 
 
@@ -232,7 +211,6 @@ def main():
     ASSETS.mkdir(exist_ok=True)
     t1, t100, py_ms = load_timing(1), load_timing(100), pytorch_ms()
     fig_time_per_variant(t1, py_ms)
-    fig_hero_gif(t1, py_ms)
     fig_speedup_ladder(t1)
     fig_batch_scaling(t1, t100)
     fig_flops()
